@@ -1,0 +1,20 @@
+corresponding:
+  - escobarsierra2026echogo
+  - escobarsierra2024salinization
+  - escobarsierra2024field
+  - escobarsierra2021reefchecklist
+manuscripts:
+  - authors: "**Escobar-Sierra, C.** (co-corresponding), Brack, W., Hollert, H., Krauss, M., Weichert, F. G., & Inostroza, P. A."
+    title: "Field ecotoxicogenomics reveals transition-specific molecular responses in a freshwater sentinel across a wastewater-impacted river."
+    year: 2026
+    status: "Under review in Environmental Pollution."
+outputs:
+  - "**EchoGO**, open-source R software. [Repository](https://github.com/miloes114/EchoGo) · [Version 0.1.4](https://doi.org/10.5281/zenodo.23158481) · [Concept DOI](https://doi.org/10.5281/zenodo.17658714)."
+  - "**Holtemme Gammarus ecotoxicogenomics**, reproducible research compendium, v1.0.1. [Repository](https://github.com/miloes114/holtemme-gammarus-ecotoxicogenomics) · [Archive](https://doi.org/10.5281/zenodo.22915067)."
+  - "Weichert, F. G., **Escobar-Sierra, C.**, Brack, W., Krauss, M., Hollert, H., & Inostroza, P. A. (2026). Micropollutant concentrations in the Holtemme River (LC-HRMS direct injection, October 2021). [Dataset](https://doi.org/10.5281/zenodo.22143080)."
+  - "**Gammarus pulex transcriptome resource.** [Scientific Data article and data availability](https://doi.org/10.1038/s41597-025-05872-2)."
+communication:
+  - "Solving the Puzzle of Ecosystem Recovery (2024). Frontiers for Young Minds, 12, 1302974. Co-author (3/11). [DOI](https://doi.org/10.3389/frym.2024.1302974)."
+policy_briefs:
+  - "From Promise to Practice: Unlocking the Potential of Epigenetics for Ecological Risk Assessment."
+  - "Standardising Epigenetic Data Analysis: A Prerequisite for Regulatory Uptake in Environmental Risk Assessment."
