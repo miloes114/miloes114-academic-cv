@@ -93,9 +93,9 @@ label="Annual values approximate from screenshot; " if approx else ""
 
 {len(articles)} peer-reviewed journal articles; {first} first-author articles; {ca} first- and corresponding-author articles; {len(chapters)} scholarly book chapter.
 
-Google Scholar: {m['citations']['all']} citations ({m['citations']['since_2021']} since 2021); h-index {m['h_index']['all']}; i10-index {m['i10_index']['all']}.
+Google Scholar: {m['citations']['all']} citations; h-index {m['h_index']['all']}; i10-index {m['i10_index']['all']}.
 
-![](figures/citations.svg){{width=75% fig-alt="Annual Google Scholar citations"}}
+![](../figures/citations.svg){{width=75% fig-alt="Annual Google Scholar citations"}}
 
 *{label}Google Scholar snapshot: {d['as_of']}. Latest year is year-to-date.*
 """)
