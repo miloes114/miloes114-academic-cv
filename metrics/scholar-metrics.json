@@ -1,0 +1,46 @@
+{
+  "source": "Google Scholar",
+  "profile": "https://scholar.google.com/citations?user=MZuNEEoAAAAJ&hl=en",
+  "as_of": "2026-11-30",
+  "annual_status": "approximate_from_screenshot",
+  "metrics": {
+    "citations": {
+      "all": 168,
+      "since_2021": 159
+    },
+    "h_index": {
+      "all": 6,
+      "since_2021": 6
+    },
+    "i10_index": {
+      "all": 6,
+      "since_2021": 6
+    }
+  },
+  "annual": [
+    {
+      "year": 2021,
+      "citations": 3
+    },
+    {
+      "year": 2022,
+      "citations": 6
+    },
+    {
+      "year": 2023,
+      "citations": 20
+    },
+    {
+      "year": 2024,
+      "citations": 40
+    },
+    {
+      "year": 2025,
+      "citations": 46
+    },
+    {
+      "year": 2026,
+      "citations": 42
+    }
+  ]
+}
