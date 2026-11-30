@@ -61,7 +61,9 @@ jobs:
           fi
 
       - name: Render PDFs
-        run: quarto render
+        run: |
+          python scripts/build_record.py
+          quarto render
 
       - name: Verify PDF
         run: |
