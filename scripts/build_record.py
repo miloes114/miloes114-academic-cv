@@ -1,5 +1,6 @@
 """Build shared publication text and citation figures from versioned data."""
 from pathlib import Path
+from datetime import date
 import json
 import re
 import yaml
@@ -69,7 +70,7 @@ plt.rcParams.update({"font.family":"serif","font.size":9,"axes.spines.top":False
 for projection in (False,True):
     fig,ax=plt.subplots(figsize=(5.8 if projection else 5.4,2.25))
     ax.bar(years,counts,width=.58,color=["#176b70" if y<current else "#9ab4b3" for y in years],zorder=3)
-    ax.set_ylabel("Annual citations")
+    ax.set_ylabel("Approx. annual citations" if approx else "Annual citations")
     ax.set_xticks(years)
     if projection:
         mask=years<current
@@ -81,6 +82,7 @@ for projection in (False,True):
             ax.plot(xx[xx>=current-1],yy[xx>=current-1],color="#3e4747",ls="--",lw=1,label="Exploratory linear trend")
             ax.set_xticks(xx)
             ax.legend(frameon=False,fontsize=7,loc="upper left")
+    ax.set_xticks(ax.get_xticks(), [f"{int(y)} (YTD)" if int(y)==current else str(int(y)) for y in ax.get_xticks()])
     ax.set_ylim(bottom=0)
     ax.grid(axis="y",color="#dddddd",linewidth=.5,zorder=0)
     ax.tick_params(length=3,width=.6)
@@ -88,7 +90,7 @@ for projection in (False,True):
     name="citations-trend" if projection else "citations"
     for ext in ("svg","pdf"): fig.savefig(FIG/f"{name}.{ext}",bbox_inches="tight")
     plt.close(fig)
-label="Annual values approximate from screenshot; " if approx else ""
+updated=date.fromisoformat(d["as_of"]).strftime("%d %B %Y").lstrip("0")
 (GEN/"metrics.qmd").write_text(f"""## Research output and citation record
 
 {len(articles)} peer-reviewed journal articles; {first} first-author articles; {ca} first- and corresponding-author articles; {len(chapters)} scholarly book chapter.
@@ -97,5 +99,5 @@ Google Scholar: {m['citations']['all']} citations; h-index {m['h_index']['all']}
 
 ![](figures/citations.svg){{width=75% fig-alt="Annual Google Scholar citations"}}
 
-*{label}Google Scholar snapshot: {d['as_of']}. Latest year is year-to-date.*
+*Source: Google Scholar. Updated {updated}.*
 """)
