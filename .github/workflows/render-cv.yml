@@ -6,12 +6,20 @@ on:
       - main
     paths:
       - "cv.qmd"
+      - "publications.qmd"
+      - "metrics/**"
+      - "scripts/**"
+      - "requirements.txt"
       - "_quarto.yml"
       - "_variables.yml"
       - "content/**"
       - "bibliography/**"
       - "styles/**"
       - ".github/workflows/render-cv.yml"
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '23 5 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -21,7 +29,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       pages: write
     steps:
       - name: Check out source
@@ -32,23 +40,49 @@ jobs:
         with:
           version: 1.10.18
 
-      - name: Render PDF
-        run: quarto render cv.qmd
+      - name: Install record dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Refresh Scholar data (optional)
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+        run: |
+          if python scripts/update_metrics.py; then
+            if ! git diff --quiet -- metrics/scholar-metrics.json; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add metrics/scholar-metrics.json
+              git commit -m "Refresh Google Scholar snapshot"
+              git push
+            fi
+          else
+            echo "::warning::Scholar refresh failed; using previous snapshot"
+          fi
+
+      - name: Render PDFs
+        run: |
+          python scripts/build_record.py
+          quarto render
 
       - name: Verify PDF
-        run: test -s _site/Camilo_Escobar_Sierra_Academic_CV.pdf
+        run: |
+          test -s _site/Camilo_Escobar_Sierra_Academic_CV.pdf
+          test -s _site/Camilo_Escobar_Sierra_Publication_List.pdf
 
       - name: Upload PDF artifact
         uses: actions/upload-artifact@v4
         with:
           name: academic-cv-pdf
-          path: _site/Camilo_Escobar_Sierra_Academic_CV.pdf
+          path: _site/*.pdf
           if-no-files-found: error
 
       - name: Prepare Pages directory
+        if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p pages
-          cp _site/Camilo_Escobar_Sierra_Academic_CV.pdf pages/
+          cp _site/*.pdf pages/
+          cp figures/*.svg metrics/scholar-metrics.json pages/
           cat > pages/index.html <<'EOF'
           <!doctype html>
           <html lang="en">
@@ -62,6 +96,7 @@ jobs:
               <h1>Camilo Escobar-Sierra, PhD</h1>
               <p>Academic CV</p>
               <p><a href="Camilo_Escobar_Sierra_Academic_CV.pdf">View / download latest CV</a></p>
+              <p><a href="Camilo_Escobar_Sierra_Publication_List.pdf">Publication list</a></p>
               <p><a href="https://camiloescobarsierra.com">Personal website</a></p>
             </main>
           </body>
@@ -69,6 +104,7 @@ jobs:
           EOF
 
       - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: pages

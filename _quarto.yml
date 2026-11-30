@@ -3,21 +3,22 @@ project:
   output-dir: _site
   render:
     - cv.qmd
+    - publications.qmd
+  pre-render:
+    - python scripts/build_record.py
 
 format:
   typst:
     include-before-body: styles/cv.typ
-    output-file: Camilo_Escobar_Sierra_Academic_CV.pdf
     papersize: a4
     margin:
       x: 18mm
-      y: 16mm
+      y: 17mm
     mainfont: Libertinus Serif
-    fontsize: 10pt
+    fontsize: 10.5pt
     toc: false
 
 execute:
-  freeze: auto
   echo: false
   warning: false
 

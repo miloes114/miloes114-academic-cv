@@ -1,47 +1,29 @@
 ---
-bibliography: bibliography/publications.bib
-nocite: '@*'
-citeproc: true
-csl: bibliography/cv.csl
+title: ""
+format:
+  typst:
+    output-file: Camilo_Escobar_Sierra_Academic_CV.pdf
 ---
 
 {{< include content/profile.qmd >}}
 
 {{< include content/research-programme.qmd >}}
 
+{{< include generated/metrics.qmd >}}
+
 {{< include content/current-position.qmd >}}
 
 {{< include content/education.qmd >}}
-
-```{=typst}
-#pagebreak()
-```
 
 {{< include content/positions.qmd >}}
 
 {{< include content/projects.qmd >}}
 
-{{< include content/research-resources.qmd >}}
-
-```{=typst}
-#pagebreak()
-```
-
-{{< include content/publications.qmd >}}
-
-```{=typst}
-#pagebreak()
-```
-
 {{< include content/teaching.qmd >}}
 
-{{< include content/talks.qmd >}}
-
-```{=typst}
-#pagebreak()
-```
-
 {{< include content/mobility.qmd >}}
+
+{{< include content/talks.qmd >}}
 
 {{< include content/service.qmd >}}
 
@@ -50,3 +32,5 @@ csl: bibliography/cv.csl
 {{< include content/distinctions.qmd >}}
 
 {{< include content/languages.qmd >}}
+
+{{< include generated/publications.qmd >}}

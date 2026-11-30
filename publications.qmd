@@ -1,0 +1,14 @@
+---
+title: ""
+format:
+  typst:
+    output-file: Camilo_Escobar_Sierra_Publication_List.pdf
+---
+
+# Camilo Escobar-Sierra, PhD
+
+**List of publications and research outputs**  
+Institute for Environmental Research, RWTH Aachen University  
+[ORCID](https://orcid.org/0000-0001-9105-4378) · [Google Scholar](https://scholar.google.com/citations?user=MZuNEEoAAAAJ&hl=en) · [Website](https://camiloescobarsierra.com)
+
+{{< include generated/publications.qmd >}}

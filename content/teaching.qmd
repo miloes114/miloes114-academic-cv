@@ -1,13 +1,7 @@
 ## Teaching, supervision and mentoring
 
-### University teaching
+**RWTH Aachen University · 2025–present.** Formal teaching obligation of 4 semester hours per week (4 SWS). Primary responsibility for Limnology course and seminar; contributions to Data Science, Molecular Ecotoxicology, Introduction to Environmental Sciences and interdisciplinary scientific skills.
 
-**RWTH Aachen University:** teaching contributions in Limnology, Data Science, Molecular Ecotoxicology, Introduction to Environmental Sciences, and interdisciplinary scientific-skills activities.
+**Universidad de Antioquia · 2013.** Lecturer in River Ecology.
 
-**Universidad de Antioquia:** Lecturer in River Ecology.
-
-### Supervision and mentoring
-
-Previous MSc co-supervision and ongoing mentoring and support for BSc, MSc and PhD researchers. Training and guidance includes experimental design, transcriptomics, ecotoxicogenomics, microbiome and metagenomics, environmental bioinformatics, reproducible workflows and ecological interpretation.
-
-My teaching and mentoring emphasise scientific independence, reproducible analysis and the integration of field, experimental and computational approaches.
+**Researcher training.** Previous MSc co-supervision; ongoing mentoring at BSc, MSc and PhD levels, including zebrafish ecotoxicogenomics and multi-omics integration. Co-supervised a visiting Georgia Tech undergraduate researcher through RWTH's UROP programme in 2026 (behavioural endpoints and RNA-seq workflows).
