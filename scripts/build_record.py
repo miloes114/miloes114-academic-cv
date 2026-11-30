@@ -95,7 +95,7 @@ label="Annual values approximate from screenshot; " if approx else ""
 
 Google Scholar: {m['citations']['all']} citations; h-index {m['h_index']['all']}; i10-index {m['i10_index']['all']}.
 
-![](../figures/citations.svg){{width=75% fig-alt="Annual Google Scholar citations"}}
+![](figures/citations.svg){{width=75% fig-alt="Annual Google Scholar citations"}}
 
 *{label}Google Scholar snapshot: {d['as_of']}. Latest year is year-to-date.*
 """)
