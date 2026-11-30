@@ -1,24 +1,17 @@
-## Projects and research development
+## Research funding and project development
 
-### Lead and emerging independent development
+### Independent proposal
 
-**TROPECO-OMICS · 2026 · DFG–Universidad de Antioquia bilateral proposal**  
-**Status:** Under evaluation.  
-**Role:** German-side applicant and conceptual lead.
+**2026 · TROPECO-OMICS** — DFG–Universidad de Antioquia bilateral proposal (ES 870/1-1); under evaluation. Proposed duration: 36 months.
 
-Developed the project and emerging Hi-SGH framework, integrating transcriptomics, proteomics, microbiome analysis and physiology to examine transitions from adaptive compensation toward resilience loss across real-world chemical-stress gradients.
+German-side applicant and conceptual lead; co-applicant Lina M. Zapata-Restrepo (UdeA). Developed the Hi-SGH framework integrating environmental chemistry, transcriptomics, proteomics, microbiome analysis and fish health. Proposed collaboration with Werner Brack (UFZ) on high-resolution chemical analytics and effect-directed analysis.
 
 ### Funded research participation
 
-**MixTOX · Swedish Research Council FORMAS · 2025–present**  
-Researcher.
+**2025–present · MixTOX** — FORMAS 2020-00976; PI Pedro A. Inostroza; project funding approximately SEK 4 million. Postdoctoral researcher analysing pollution-gradient transcriptomes and developing molecular resources and functional workflows.
 
-**CRC 1439 RESIST · DFG · 2021–2024**  
-Doctoral researcher contributing research on freshwater fish responses to multiple stressors.
+**2021–2024 · CRC 1439 RESIST** — DFG 426547801; phase I funding €12.3 million (consortium). Doctoral researcher on freshwater fish stress physiology, fieldwork, RNA-seq and qPCR.
 
-**TAPAS · EU Horizon 2020 · 2016–2018**  
-MSc researcher contributing to research on aquaculture impacts in marine systems.
+**2016–2018 · TAPAS** — EU Horizon 2020, GA 678396; consortium funding €6.92 million. MSc researcher on nutrient enrichment and grazing interactions using field ecology and metabolomics.
 
-### Research directions
-
-Research directions include biological resilience under environmental stress; fish ecophysiology and welfare; environmental molecular monitoring and field ecotoxicology; aquatic holobionts and microbiomes; non-model eco-omics; and reproducible environmental biology.
+Funding amounts refer to the projects or consortia, not personal awards.
