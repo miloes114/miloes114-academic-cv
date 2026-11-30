@@ -26,18 +26,12 @@ try:
     metrics = {}
     for target, source in names.items():
         values = table[source]
-        recent = values.get("since_2021",values.get("recent"))
-        metrics[target] = {"all":int(values["all"]),"since_2021":int(recent)}
+        recent = next((v for k,v in values.items() if k.startswith("since_")), None)
+        metrics[target] = {"all":int(values["all"]),"recent":int(recent)}
     annual = sorted([{"year":int(row["year"]),"citations":int(row["citations"])} for row in cited["graph"]],key=lambda x:x["year"])
     assert annual and len({x["year"] for x in annual}) == len(annual)
     assert all(x["citations"]>=0 for x in annual)
-    assert all(v["all"]>=v["since_2021"]>=0 for v in metrics.values())
-    # Google's rolling recent window may change; retain a fixed 2021 series
-    # only when the graph actually contains 2021.
-    if any(x["year"] == 2021 for x in annual):
-        metrics["citations"]["since_2021"] = sum(x["citations"] for x in annual if x["year"]>=2021)
-    else:
-        raise ValueError("2021 baseline missing; review recent-window definition")
+    assert all(v["all"]>=v["recent"]>=0 for v in metrics.values())
     new = {**old,"as_of":datetime.now(timezone.utc).date().isoformat(),"annual_status":"verified","metrics":metrics,"annual":annual}
     tmp=path.with_suffix(".tmp")
     tmp.write_text(json.dumps(new,indent=2)+"\n")
